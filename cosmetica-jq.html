@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetica JQ - Belleza y Cuidado Personal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #FF6B9D;
+            --soft-pink: #FFE5EC;
+            --deep-purple: #5B4B8A;
+            --cream: #FFF8F3;
+            --gold: #D4AF37;
+            --dark: #2C2C2C;
+            --gray: #6B6B6B;
+            --light-gray: #F5F5F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--deep-purple), var(--primary-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-pink);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Banner */
+        .hero {
+            margin-top: 80px;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, #FFF0F5 50%, var(--cream) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,107,157,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -15%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(91,75,138,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, -50px) scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .banner-image {
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            animation: fadeInScale 1.5s ease-out;
+            border: 8px solid white;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero-text {
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--deep-purple);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-text .highlight {
+            color: var(--primary-pink);
+            display: block;
+        }
+
+        .hero-text p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        /* Categories Navigation */
+        .categories-nav {
+            background: white;
+            padding: 2rem;
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .categories-nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .categories-nav-inner::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-btn {
+            padding: 0.8rem 2rem;
+            background: var(--soft-pink);
+            color: var(--deep-purple);
+            border: 2px solid transparent;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--primary-pink);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,107,157,0.3);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .category-section {
+            margin-bottom: 6rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .category-header {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .category-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--deep-purple);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .category-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-pink), var(--gold));
+        }
+
+        .category-header p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-top: 1.5rem;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-pink), var(--deep-purple));
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover::before {
+            transform: translateY(0);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            min-height: 50px;
+        }
+
+        .product-details {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .product-prices {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .price-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--deep-purple);
+        }
+
+        .price-value.wholesale {
+            color: var(--primary-pink);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--gold);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-purple);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, white, var(--soft-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-contact {
+            margin-top: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+        }
+
+        .footer-contact a {
+            color: var(--primary-pink);
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            color: white;
+        }
+
+        /* Scroll animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                height: auto;
+                padding: 3rem 1rem;
+            }
+
+            .banner-image {
+                width: 300px;
+                height: 300px;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-text p {
+                font-size: 1.1rem;
+            }
+
+            .category-header h2 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Cosmetica JQ</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" alt="Banner Cosmetica JQ" class="banner-image" id="banner-img">
+            <div class="hero-text">
+                <h1>
+                    Compra y Provee
+                    <span class="highlight">Belleza</span>
+                </h1>
+                <p>Productos de belleza y cuidado de la piel</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="categories-nav" id="productos">
+        <div class="categories-nav-inner">
+            <button class="category-btn active" onclick="scrollToCategory('gel-capilar')">Gel Capilar</button>
+            <button class="category-btn" onclick="scrollToCategory('capilares')">Capilares</button>
+            <button class="category-btn" onclick="scrollToCategory('cosmeticos')">Cosméticos</button>
+            <button class="category-btn" onclick="scrollToCategory('pestanas')">Pestañas</button>
+            <button class="category-btn" onclick="scrollToCategory('tintes')">Tintes</button>
+            <button class="category-btn" onclick="scrollToCategory('unas')">Uñas</button>
+        </div>
+    </div>
+
+    <main>
+        <!-- GEL CAPILAR -->
+        <section class="category-section fade-in-section" id="gel-capilar">
+            <div class="category-header">
+                <h2>Gel Capilar</h2>
+                <p>Productos de fijación y estilo para tu cabello</p>
+            </div>
+            <div class="products-grid" id="gel-capilar-products"></div>
+        </section>
+
+        <!-- CAPILARES -->
+        <section class="category-section fade-in-section" id="capilares">
+            <div class="category-header">
+                <h2>Productos Capilares</h2>
+                <p>Tratamientos, shampoos y cuidado completo para todo tipo de cabello</p>
+            </div>
+            <div class="products-grid" id="capilares-products"></div>
+        </section>
+
+        <!-- COSMÉTICOS -->
+        <section class="category-section fade-in-section" id="cosmeticos">
+            <div class="category-header">
+                <h2>Cosméticos</h2>
+                <p>Maquillaje y cuidado facial de alta calidad</p>
+            </div>
+            <div class="products-grid" id="cosmeticos-products"></div>
+        </section>
+
+        <!-- PESTAÑAS -->
+        <section class="category-section fade-in-section" id="pestanas">
+            <div class="category-header">
+                <h2>Pestañas</h2>
+                <p>Extensiones y productos profesionales para pestañas perfectas</p>
+            </div>
+            <div class="products-grid" id="pestanas-products"></div>
+        </section>
+
+        <!-- TINTES -->
+        <section class="category-section fade-in-section" id="tintes">
+            <div class="category-header">
+                <h2>Tintes</h2>
+                <p>Coloración capilar profesional en variedad de tonos</p>
+            </div>
+            <div class="products-grid" id="tintes-products"></div>
+        </section>
+
+        <!-- UÑAS -->
+        <section class="category-section fade-in-section" id="unas">
+            <div class="category-header">
+                <h2>Uñas</h2>
+                <p>Todo lo que necesitas para manicura profesional</p>
+            </div>
+            <div class="products-grid" id="unas-products"></div>
+        </section>
+    </main>
+
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="footer-logo">Cosmetica JQ</div>
+            <p>Productos de belleza al por mayor y detal</p>
+            <div class="footer-contact">
+                <a href="tel:3236233464">📱 323 623 3464</a>
+                <a href="tel:3127527596">📱 312 752 7596</a>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.7; font-size: 0.9rem;">
+                © 2026 Cosmetica JQ - Todos los derechos reservados
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Load banner image
+        const bannerImg = document.getElementById('banner-img');
+        bannerImg.src = 'ChatGPT_Image_Jan_20__2026__04_46_34_PM.png';
+
+        // Product data
+        const products = {
+            gelCapilar: [
+                { name: 'Gel Vibrante 370ml', price: 8500, wholesale: 6600 },
+                { name: 'Gel Vibrante 130ml', price: 3500, wholesale: 2700 },
+                { name: 'Gel Rolda 120ml', price: 5000, wholesale: 3950 },
+                { name: 'Gel Rolda 250ml', price: 8000, wholesale: 6600 },
+                { name: 'Gel Rolda 500ml', price: 13500, wholesale: 10800 },
+                { name: 'Gel Rolda 1000ml', price: 28500, wholesale: 22000 },
+                { name: 'Cera Rolda 115ml', price: 24500, wholesale: 18800 },
+                { name: 'Gel Ego 110ml', price: 4000, wholesale: 3300 },
+                { name: 'Gel Ego 250ml', price: 14500, wholesale: 10500 },
+                { name: 'Gel Ego 25gr x15', price: 1300, wholesale: 990, details: 'Display: $14,625' },
+                { name: 'Gel Ego 80gr x12', price: 3000, wholesale: 2350, details: 'Display: $27,600' },
+                { name: 'Gel Bachue 150ml', price: 4000, wholesale: 3400 },
+                { name: 'Gel Bachue 50gr x15', price: 1000, wholesale: 730, details: 'Display: $8,400' },
+                { name: 'Gel Ego 90gr x12', price: 2000, wholesale: 1400, details: 'Display: $15,600' },
+                { name: 'Gel Ego 100gr x12', price: 3000, wholesale: 1850, details: 'Display: $21,000' },
+                { name: 'Gel Eco 236ml', price: 16000, wholesale: 14400 },
+                { name: 'Cera Red One 150ml', price: 20000, wholesale: 16500 },
+                { name: 'Cera Moldeadora Maxybelt', price: 20000, wholesale: 18000, details: 'Moldeadora fijadora pasta vibrante' },
+                { name: 'Gel Lmar Styling', price: 9500, wholesale: 7900 },
+                { name: 'Gel Fijador Don Barbero 500gr', price: 17500, wholesale: 15000 },
+                { name: 'Gel Peluquería 3000gr', price: 21500, wholesale: 18000 }
+            ],
+            capilares: [
+                { name: 'Alisadora Organics x2', price: 47000, wholesale: 42000 },
+                { name: 'Alisadora Vanessa Verde', price: 47000, wholesale: 42000 },
+                { name: 'Alisadora Vanessa Coco', price: 45000, wholesale: 40000 },
+                { name: 'Alisadora Organix Pluss', price: 36500, wholesale: 33500 },
+                { name: 'Alisadora Supreme Oliva', price: 37000, wholesale: 33500 },
+                { name: 'Alisadora Organix Niña', price: 37000, wholesale: 33500 },
+                { name: 'Alisadora Organics Niña', price: 28000, wholesale: 25000 },
+                { name: 'Alisadora Megagrowth x7', price: 8000, wholesale: 38500, details: 'Sobre / Caja x7' },
+                { name: 'Alisadora Vanesa Sobre', price: 8000, wholesale: 60000, details: 'Verde y Coco / Caja x12' },
+                { name: 'Alisadora Lovin Garden Balde', price: 138000 },
+                { name: 'Alisadora TCB 450ml', price: 21000, wholesale: 19500 },
+                { name: 'Alisadora TCB 212ml', price: 13500, wholesale: 12500 },
+                { name: 'Tratamiento Bombonera 3000gr', price: 30000, wholesale: 24000, details: '4 en 1 - Múltiples variantes' },
+                { name: 'Tratamiento Bombonera 3000gr Premium', price: 35000, wholesale: 28000, details: 'Repolarización, Crece Pelo, Romero Quinua' },
+                { name: 'Tratamiento Exotic 4000gr', price: 15000, wholesale: 9900, details: 'Colágeno, Argán, Ácido Hialurónico' },
+                { name: 'Shampoo y Acondicionador Exotic 1000gr', price: 15000, wholesale: 9900 },
+                { name: 'Perfume Capilar Exotic', price: 15000, wholesale: 9900 },
+                { name: 'Tratamiento Skala Afro', price: 25000, wholesale: 20500 },
+                { name: 'Tratamiento Skala Lisos', price: 25000, wholesale: 20500 },
+                { name: 'Tratamiento Skala Frutales', price: 25000, wholesale: 20500 },
+                { name: 'Shampoo Milagro Herbal', price: 37000, wholesale: 30500 },
+                { name: 'Shampoo Milagro Ultranutritivo', price: 34000, wholesale: 28500 },
+                { name: 'Shampoo Milagro Arroz', price: 34000, wholesale: 28500 },
+                { name: 'Shampoo Milagro Emergencia Capilar', price: 34000, wholesale: 28500 },
+                { name: 'Shampoo Milagro Magia Capilar', price: 34000, wholesale: 28500 },
+                { name: 'Shampoo Milagro Kids', price: 34000, wholesale: 28500 },
+                { name: 'Shampoo Milagro Cebolla', price: 34000, wholesale: 27000 },
+                { name: 'Acondicionador Milagro Cebolla', price: 34000, wholesale: 27000 },
+                { name: 'Acondicionador Milagro Herbal', price: 37000, wholesale: 30500 },
+                { name: 'Acondicionador Milagro Arroz', price: 37000, wholesale: 30500 },
+                { name: 'Acondicionador Milagro Ultranutritivo', price: 37000, wholesale: 30500 },
+                { name: 'Tratamiento Milagro Nutrición y Crecimiento', price: 34000, wholesale: 28000 },
+                { name: 'Tratamiento Milagro Emergencia Capilar', price: 34000, wholesale: 28000 },
+                { name: 'Tratamiento Milagro Biorepolarizador', price: 34000, wholesale: 28000 },
+                { name: 'Tratamiento Milagro Coctel de Frutas', price: 34000, wholesale: 28000 },
+                { name: 'Mascarilla Milagro Cebolla', price: 40000, wholesale: 36000 },
+                { name: 'Mascarilla Milagro Herbal', price: 35000, wholesale: 31000 },
+                { name: 'Mascarilla Milagro Multivitamínica', price: 47000, wholesale: 42000 },
+                { name: 'Mascarilla Milagro Profesional', price: 37000, wholesale: 30000 },
+                { name: 'Perfume Capilar Milagros', price: 28500, wholesale: 22500 },
+                { name: 'Desenredantes Milagros', price: 30000, wholesale: 26500 },
+                { name: 'Shampoo Poción Línea Blanca', price: 31000, wholesale: 28500 },
+                { name: 'Acondicionador Poción Línea Blanca', price: 31000, wholesale: 28500 },
+                { name: 'Crema Para Peinar Poción Línea Blanca', price: 31000, wholesale: 28500 },
+                { name: 'Mascarilla Ancestral Poción', price: 34000, wholesale: 31000 },
+                { name: 'Duotonic Poción', price: 45000, wholesale: 39000 },
+                { name: 'Shampoo Poción Tongole', price: 33000, wholesale: 29500 },
+                { name: 'Acondicionador Poción Tongole', price: 33000, wholesale: 29500 },
+                { name: 'Crema Para Peinar Poción Tongole', price: 33000, wholesale: 29500 },
+                { name: 'Mascarilla Tongole', price: 35000, wholesale: 31500 },
+                { name: 'Gel Fluido Tongole', price: 35000, wholesale: 31500 },
+                { name: 'Poción Control Caída', price: 40000, wholesale: 36000 },
+                { name: 'Poción Control Grasa', price: 40000, wholesale: 36000 },
+                { name: 'Shampoo Poción Kids', price: 35000, wholesale: 30500 },
+                { name: 'Acondicionador Poción Kids', price: 35000, wholesale: 30500 },
+                { name: 'Spray Poción Kids', price: 35000, wholesale: 30500 },
+                { name: 'Mantequilla Para Rizos Menta Hair', price: 50000, wholesale: 43000 },
+                { name: 'Hialurónico Para Rizos Menta Hair', price: 49000, wholesale: 38000 },
+                { name: 'Shampoo Elixir de Romero', price: 48000, wholesale: 42000 },
+                { name: 'Shampoo y Acondicionador Click Hair Miel', price: 40000, wholesale: 34000 },
+                { name: 'Shampoo Ritual Botánico Romero-Ají-Cebolla', price: 30000, wholesale: 26500 },
+                { name: 'Acondicionador Plex Aguacate', price: 30000, wholesale: 26500 },
+                { name: 'Mascarilla Bomba SOS', price: 33000, wholesale: 28000 },
+                { name: 'Termoprotector', price: 20000, wholesale: 18000 },
+                { name: 'Keratina Ritual Botánico 120ml', price: 38000, wholesale: 31500 },
+                { name: 'Keratina Ritual Botánico 250ml', price: 55000, wholesale: 48000 },
+                { name: 'Keratina Ritual Botánico 1000ml', price: 130000, wholesale: 115000 },
+                { name: 'Shampoo Etniker Nourishing 250ml', price: 26500, wholesale: 22800 },
+                { name: 'Shampoo Etniker 500ml', price: 50000, wholesale: 42500 },
+                { name: 'Shampoo Etniker Limpieza Profundo 250ml', price: 12000, wholesale: 10500 },
+                { name: 'Crema Peinar Etniker 290ml', price: 26500, wholesale: 22800 },
+                { name: 'Crema Peinar Etniker 500ml', price: 40000, wholesale: 33500 },
+                { name: 'Tratamiento Etniker 570ml', price: 38000, wholesale: 36600 },
+                { name: 'Mascarilla Etniker 300ml', price: 26500, wholesale: 22800 },
+                { name: 'Gel Etniker Fijadora 300ml', price: 16500, wholesale: 14400 },
+                { name: 'Gel Etniker Fijadora 1000ml', price: 50000, wholesale: 44500 },
+                { name: 'Gel Fluido Etniker 300ml', price: 26500, wholesale: 22800 },
+                { name: 'Refrescante Para Rizos Etniker', price: 34000, wholesale: 29200 },
+                { name: 'Silicona Etniker', price: 27500, wholesale: 22800 },
+                { name: 'Tratamiento Etniker 1000ml 4 en 1', price: 39800, wholesale: 34000, details: 'Pacífico, Caribe, Amazonía, Andino' },
+                { name: 'Mascarilla Profesional Rvive Restauración 1000ml', price: 36000, wholesale: 33000 },
+                { name: 'Mascarilla Profesional Rvive Nutrición 1000ml', price: 36000, wholesale: 33000 },
+                { name: 'Mascarilla Profesional Rvive Crecimiento 1000ml', price: 36000, wholesale: 33000 },
+                { name: 'Mascarilla Profesional Rvive Reparación 1000ml', price: 36000, wholesale: 33000 },
+                { name: 'Rvive Choco 600ml', price: 34500, wholesale: 30500 },
+                { name: 'Rvive Matiz', price: 31500, wholesale: 26500 },
+                { name: 'Rvive 6 Óleos', price: 31500, wholesale: 26900 },
+                { name: 'Mascarilla Profesional Rvive 100ml', price: 8000, wholesale: 6600 },
+                { name: 'Shampoo Makao Pro', price: 28500, wholesale: 23500 },
+                { name: 'Shampoo Makao Girl', price: 19500, wholesale: 23500 },
+                { name: 'Crema Peinar Makao Leite', price: 23000, wholesale: 20800 },
+                { name: 'Mascarilla Makao Girl Yogurth', price: 28500, wholesale: 26500 },
+                { name: 'Serum Makao Kids', price: 19500, wholesale: 16200 },
+                { name: 'Crema Peinar Leite Rizos Makao', price: 29500, wholesale: 24000 },
+                { name: 'Crema Peinar Leite Lisos Makao', price: 32500, wholesale: 26500 },
+                { name: 'Mascarilla Makao Dutox 300ml', price: 40000, wholesale: 31500 },
+                { name: 'Tratamiento Makao Relleno 300ml', price: 45000, wholesale: 34500 }
+            ],
+            cosmeticos: [
+                { name: 'Aceite Truly Íntimo 90ml', price: 35000, wholesale: 20000, details: 'Fragancias: fresa, sandía, uva, coco, vainilla, chicle' },
+                { name: 'Aceite Truly Íntimo 50ml', price: 25000, wholesale: 13000, details: 'Fragancias: fresa, sandía, uva, coco, vainilla, chicle' },
+                { name: 'Crema Truly Íntima 90ml', price: 35000, wholesale: 20000, details: 'Fragancias: fresa, sandía, uva, coco, vainilla, chicle' },
+                { name: 'Crema Truly Íntima 50ml', price: 25000, wholesale: 13000, details: 'Fragancias: fresa, sandía, uva, coco, vainilla, chicle' },
+                { name: 'Kit Truly', price: 45000, wholesale: 33000, details: 'Incluye aceite, crema y mantequilla corporal' },
+                { name: 'Kit de Lujo Bioaqua', price: 50000, wholesale: 36000, details: 'Vitamina C, Aloe Vera, Ácido Salicílico, etc.' },
+                { name: 'Kit de Lujo Paulis', price: 40000, wholesale: 32000, details: 'Vitamina C, Ácido Salicílico, Ácido Hialurónico' },
+                { name: 'Kit de Lujo Bioaqua Mini', price: 20000, wholesale: 12000, details: 'Vitamina C, Puntos Negros, Ácido Salicílico, etc.' },
+                { name: 'Corrector en Barra Ligne Dior', price: 9500, wholesale: 7400, details: 'Tonos: Chocolate, Medio, Claro, Naranja, Verde' },
+                { name: 'Corrector Líquido Ligne Dior', price: 15000, wholesale: 13200, details: 'Tonos: Arena, Marfil, Natural, Mocca, Beige' },
+                { name: 'Base Líquida Ligne Dior', price: 14500, wholesale: 11950, details: 'Tonos: Dorado, Oliva, Bronce, Almendra, Nude, Porcelana' },
+                { name: 'Polvo Compacto Ligne Dior', price: 8500, wholesale: 7100, details: 'Tonos #1 al #8' },
+                { name: 'Polvo Compacto de Arroz Ligne Dior', price: 15000, wholesale: 13550, details: 'Con filtro solar' },
+                { name: 'Polvo Suelto Ligne Dior', price: 16000, wholesale: 14100, details: 'Con extracto de caviar' },
+                { name: 'Delineador Ligne Dior', price: 15000, wholesale: 12950, details: 'Líquido a prueba de agua' },
+                { name: 'Plumón Ligne Dior', price: 18500, wholesale: 16300, details: 'Delineador tipo plumón' },
+                { name: 'Pestañina Indira Ligne Dior', price: 7000, wholesale: 5600, details: 'A prueba de agua' },
+                { name: 'Pestañina Volumen Ligne Dior', price: 19500, wholesale: 16500, details: 'Efecto volumen extremo' },
+                { name: 'Betún de Cejas Ligne Dior', price: 8500, wholesale: 6700 },
+                { name: 'Rubor Ligne Dior', price: 6000, wholesale: 4500, details: 'Textura ultra sedosa' },
+                { name: 'Labial Líquido Glam Ligne Dior', price: 16500, wholesale: 14800, details: 'Acabado mate' },
+                { name: 'Tinta Labios Glow Ligne Dior', price: 14500, wholesale: 11000, details: 'Color vibrante' },
+                { name: 'Labial Líquido en Barra Ligne Dior', price: 6800, wholesale: 5850, details: 'Acabado brillante' },
+                { name: 'Hidratante Labios Ligne Dior', price: 7500, wholesale: 6150, details: 'Con aceite de caléndula' },
+                { name: 'Aceite de Ricino Ligne Dior', price: 8000, wholesale: 6500, details: '100% Virgen para pestañas y cejas' },
+                { name: 'Crema Facial Ligne Dior', price: 17500, wholesale: 15600, details: 'Antiedad y revitalizante' },
+                { name: 'Primer Ligne Dior', price: 24500, wholesale: 20300, details: 'Gel reductor de poros' },
+                { name: 'Agua de Rosas Ligne Dior', price: 8500, wholesale: 6600, details: 'Tónico facial' },
+                { name: 'Fijador de Maquillaje Ligne Dior', price: 10500, wholesale: 8900 },
+                { name: 'Espuma Facial Ligne Dior', price: 19500, wholesale: 17700 },
+                { name: 'Splash Mujer 250ml', price: 14000, wholesale: 10000 },
+                { name: 'Splash Mujer 88ml', price: 8500, wholesale: 6500 },
+                { name: 'Shimmer Spray Pink Key', price: 12000, wholesale: 8800 },
+                { name: 'Loción Kids Hello Kitty', price: 8000, wholesale: 6500 },
+                { name: 'Spray Cabello Mocmailure', price: 9500, wholesale: 6000 },
+                { name: 'Paleta Sombras Igoodco 54 Colores', price: 29500, wholesale: 24500 },
+                { name: 'Paleta Sombras Igoodco 96 Colores', price: 39500, wholesale: 33000 },
+                { name: 'Paleta Sombras 4 Puertas', price: 48500, wholesale: 40000 },
+                { name: 'Paleta Sombras Igoodco 80 Colores', price: 36500, wholesale: 30000 }
+            ],
+            pestanas: [
+                { name: 'Pestaña Nesura Volumen Ruso', price: 20000, wholesale: 15000, details: '3 y 4 líneas - 10mm, 12mm, 14mm, Mixta - 30P a 100P' },
+                { name: 'Pestaña Nesura 10 Líneas', price: 20000, wholesale: 15000, details: 'Volumen Ruso - 8mm a 14mm - 30P y 40P' },
+                { name: 'Pestaña Nagaraku 2D', price: 16000, wholesale: 13800, details: 'Tecnológica pelo a pelo' },
+                { name: 'Pestaña Nagaraku 3D', price: 18000, wholesale: 14800, details: 'Tecnológica pelo a pelo' },
+                { name: 'Pestaña Nagaraku 7D', price: 28000, wholesale: 25500, details: 'Tecnológica pelo a pelo' },
+                { name: 'Pestaña Nagaraku Colores', price: 14000, details: 'Variedad de colores' },
+                { name: 'Pestaña Album Asha', price: 45000, wholesale: 33000, details: 'DIY Lash - 9mm a 16mm - 30P a 100P' },
+                { name: 'Pestaña Album DIY Lash', price: 30000, wholesale: 21000, details: '8mm a 16mm - 20P a 40P' },
+                { name: 'Pestaña Album DIY Beauty', price: 30000, wholesale: 22000, details: '10mm a 14mm - 40P' },
+                { name: 'Album Pestaña Sara & Oliver DIY Completo', price: 30000, wholesale: 23000, details: 'Incluye pinza y pegante - 8mm a 16mm - 30p-50p' },
+                { name: 'Album Pestaña Sara & Oliver DIY 30P', price: 30000, wholesale: 22000, details: 'Incluye pinza y pegante - 8mm a 16mm - 30p' },
+                { name: 'Mini Album Pestaña Sara & Oliver Morado', price: 20000, wholesale: 13000, details: '14 líneas - 8mm a 16mm - 40P' },
+                { name: 'Mini Album Pestaña Sara & Oliver Rosado', price: 15000, wholesale: 12000, details: '10 líneas - 8mm a 16mm - 40P' },
+                { name: 'Album Pestaña Sara Oliver Ojo de Gato', price: 24000, wholesale: 19000, details: 'Con pinza y pegante - 9mm a 16mm - 30D a 50D' },
+                { name: 'Album Pestaña Volumen Ruso American', price: 20000, wholesale: 15000, details: 'Con pinza y pegante - 9mm a 16mm - 30D a 50D' },
+                { name: 'Album Pestaña Entera Americana', price: 25000, wholesale: 17000 },
+                { name: 'Kit de Lifting de Pestañas', price: 39500, wholesale: 31800 },
+                { name: 'Kit de Lifting de Pestañas Profesional', price: 55000, wholesale: 48000 },
+                { name: 'Pegante Pestaña Salon Pro', price: 7000, wholesale: 3900, details: 'Profesional' },
+                { name: 'Pegante Pestaña Ardell', price: 3500, wholesale: 2000, details: 'Profesional' },
+                { name: 'Pegante Pestaña Lady Black', price: 35000, wholesale: 31000, details: 'Profesional' },
+                { name: 'Cepillos de Cejas y Pestañas x50', price: 9500, wholesale: 5800 },
+                { name: 'Pinza Pestaña Vicky', price: 7000, wholesale: 5800, details: 'Curva y Recta' }
+            ],
+            tintes: [
+                { name: 'Tinte Kbelle', price: 11000, wholesale: 8200 },
+                { name: 'Tinte Capibell', price: 10500, wholesale: 8600 },
+                { name: 'Tinte Lissia', price: 10000, wholesale: 8800 },
+                { name: 'Tinte Lissia Sin Amoniaco', price: 14000, wholesale: 11600 },
+                { name: 'Tinte Kuul', price: 13000, wholesale: 11500 },
+                { name: 'Tinte Italy', price: 13000, wholesale: 11000 },
+                { name: 'Tinte Touch Sin Amoniaco', price: 15000, wholesale: 12500 },
+                { name: 'Tinte Color 1 Líquido x36', price: 6000, wholesale: 4300, details: 'Negro, Castaño, Rubio, Borgoña, Rojo Shangay' },
+                { name: 'Tinte Color 1 Líquido Lissia x24', price: 6000, wholesale: 4300, details: 'Negro, Castaño, Rubio, Borgoña' },
+                { name: 'Tinte Color 1 Pastilla', price: 2500, wholesale: 1750, details: 'Negro' },
+                { name: 'Tinte Color 1 Plus', price: 11500, wholesale: 9800 },
+                { name: 'Tónico Flash Cubrecanas', price: 28000, wholesale: 22800 }
+            ],
+            unas: [
+                { name: 'Uñas Soft Gel Tips Extra Larga x240', price: 20500, wholesale: 15800 },
+                { name: 'Uñas Press On 240pcs', price: 18000, wholesale: 14950, details: 'Método novedoso de aplicación' },
+                { name: 'Uñas Soft Gel Tips 100pcs', price: 9000, wholesale: 7000 },
+                { name: 'Uñas Adoro Cartón x24', price: 1500, wholesale: 700, details: 'Display: $14,400 - Transparentes y blancas' },
+                { name: 'Uñas Adoro Cartón x24 Decoradas', price: 2000, wholesale: 800, details: 'Display: $16,800' },
+                { name: 'Uñas Decoradas 12/24', price: 6000, wholesale: 3000 },
+                { name: 'Uñas Decoradas 12/24 Niñas', price: 6000, wholesale: 3000 },
+                { name: 'Stickers Uñas', price: 3500, wholesale: 2800 },
+                { name: 'Esmalte Tradicional Dannys', price: 2000, wholesale: 1350 },
+                { name: 'Base Coat y Top Coat Exma Cristal', price: 9000, wholesale: 7000 },
+                { name: 'Rubber Base Coat', price: 10000, wholesale: 8000 },
+                { name: 'Base Rubber Fenix', price: 12000, wholesale: 8500 },
+                { name: 'Ojo de Gato Fenix', price: 12000, wholesale: 9500 },
+                { name: 'Gel Multifuncional 5 en 1, 6 en 1, 7 en 1', price: 8000, wholesale: 7500 },
+                { name: 'Base Coat y Top Coat Maxybelt', price: 24500, wholesale: 22600 },
+                { name: 'Esmalte Semipermanente Cristal Nails', price: 7000, wholesale: 5800, details: 'Después de 12: $4,300' },
+                { name: 'Esmalte Semipermanente Cristal Nails Traslúcido', price: 7000, wholesale: 5800, details: 'Después de 12: $4,300' },
+                { name: 'Star Gloss M&Y', price: 14000, wholesale: 10800 },
+                { name: 'Esmalte Gel Polish', price: 8000, wholesale: 5800 },
+                { name: 'Blooming Gel', price: 11000, wholesale: 8500 },
+                { name: 'Primer Nivelador de PH', price: 10000, wholesale: 7300 },
+                { name: 'Removedor Mágico', price: 6000, wholesale: 3900 },
+                { name: 'Aceite de Cutícula', price: 6000, wholesale: 4800 },
+                { name: 'Gel Nivelador de PH', price: 12000, wholesale: 9500 },
+                { name: 'Polygel', price: 14500, wholesale: 12000 },
+                { name: 'Gel Constructor', price: 7000, wholesale: 5500 },
+                { name: 'Gel Solución Acrílico', price: 9500, wholesale: 6500 },
+                { name: 'Painling Gel M&Y', price: 7500, wholesale: 6800 },
+                { name: 'Spider Gel', price: 6000, wholesale: 5000 },
+                { name: 'Polvo Acrílico', price: 9000, wholesale: 7000 },
+                { name: 'Monómero 30ml', price: 9000, wholesale: 6500 },
+                { name: 'Monómero 60ml', price: 12000, wholesale: 10500 },
+                { name: 'Papel Oro y Plata', price: 7500, wholesale: 5800 },
+                { name: 'Imán 5 en 1', price: 14000, wholesale: 12000 },
+                { name: 'Llavero de Uñas', price: 7000, wholesale: 4500 },
+                { name: 'Molde Mariposa', price: 18500, wholesale: 14100 },
+                { name: 'Efectos Espejo', price: 5500, wholesale: 3300 },
+                { name: 'Pincel con Punzón', price: 4000, wholesale: 3000 },
+                { name: 'Pincel Liner', price: 6500, wholesale: 3800 },
+                { name: 'Palo Naranjo x100', price: 6500, wholesale: 5800 },
+                { name: 'Cortacutícula Trim Metálico', price: 7000, wholesale: 4800 },
+                { name: 'Cortacutícula Trim Pasta', price: 5000, wholesale: 3600 },
+                { name: 'Cortacutícula Merheje Original', price: 12000, wholesale: 9500 },
+                { name: 'Cortacutícula Merheje Original con Espátula', price: 13000, wholesale: 10500 },
+                { name: 'Cortacutícula Mundial', price: 5500, wholesale: 3800 },
+                { name: 'Cortacutícula Solingen Metálico', price: 6500, wholesale: 4400 },
+                { name: 'Cortacutícula Bonshick Tornasol', price: 10000, wholesale: 7950 },
+                { name: 'Cortacutícula Bonshick Metálico', price: 7500, wholesale: 5800 },
+                { name: 'Cortauñas Trim Grande', price: 2000, wholesale: 1250, details: 'Caja x12: $13,200' },
+                { name: 'Cortauñas Trim Mediano', price: 1500, wholesale: 850, details: 'Caja x12: $9,600' },
+                { name: 'Cortauñas Trim Pequeño', price: 2000, wholesale: 1250, details: 'Caja x12: $13,200' },
+                { name: 'Lima OPI 100-150-180', price: 2500, wholesale: 1250 },
+                { name: 'Drill Inalámbrico SG702 45000 RP', price: 120000, wholesale: 98000, details: 'Blanco y Rosado' },
+                { name: 'Drill Inalámbrico SG702 Tornasol', price: 130000, wholesale: 100000, details: '45000 RP' },
+                { name: 'Drill Inalámbrico QH-802', price: 100000, wholesale: 90000 },
+                { name: 'Lámpara Sun X 54WTS', price: 55000, wholesale: 42000, details: 'Rosado y Blanco' },
+                { name: 'Lámpara Sun XC 54WTS Tornasol', price: 65000, wholesale: 52000 },
+                { name: 'Lámpara Sun YC-57C Press On Tornasol', price: 80000, wholesale: 65000 },
+                { name: 'Lámpara Sun D-19 Corazón 268WTS', price: 95000, wholesale: 70000 },
+                { name: 'Lámpara Sun Y-01 268WTS', price: 65000, wholesale: 55000 },
+                { name: 'Lámpara Sun S-10 Inalámbrica 108WTS', price: 130000, wholesale: 115000 },
+                { name: 'Lámpara Sun AB-6 Inalámbrica 244WTS', price: 125000, wholesale: 115000 }
+            ]
+        };
+
+        // Format price
+        function formatPrice(price) {
+            return '$' + price.toLocaleString('es-CO');
+        }
+
+        // Create product card
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            
+            let html = `<div class="product-name">${product.name}</div>`;
+            
+            if (product.details) {
+                html += `<div class="product-details">${product.details}</div>`;
+            }
+            
+            html += '<div class="product-prices">';
+            html += `
+                <div class="price-row">
+                    <span class="price-label">Precio Unidad</span>
+                    <span class="price-value">${formatPrice(product.price)}</span>
+                </div>
+            `;
+            
+            if (product.wholesale) {
+                html += `
+                    <div class="price-row">
+                        <span class="price-label">Precio Mayorista</span>
+                        <span class="price-value wholesale">${formatPrice(product.wholesale)}</span>
+                    </div>
+                `;
+            }
+            
+            html += '</div>';
+            
+            card.innerHTML = html;
+            return card;
+        }
+
+        // Populate products
+        function populateProducts() {
+            const categories = {
+                'gel-capilar-products': products.gelCapilar,
+                'capilares-products': products.capilares,
+                'cosmeticos-products': products.cosmeticos,
+                'pestanas-products': products.pestanas,
+                'tintes-products': products.tintes,
+                'unas-products': products.unas
+            };
+
+            for (const [containerId, productList] of Object.entries(categories)) {
+                const container = document.getElementById(containerId);
+                productList.forEach(product => {
+                    container.appendChild(createProductCard(product));
+                });
+            }
+        }
+
+        // Scroll to category
+        function scrollToCategory(categoryId) {
+            const element = document.getElementById(categoryId);
+            const offset = 150;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Scroll animations
+        const faders = document.querySelectorAll('.fade-in-section');
+        const appearOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('visible');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+        // Initialize
+        populateProducts();
+    </script>
+</body>
+</html>
